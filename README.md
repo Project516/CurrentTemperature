@@ -64,31 +64,6 @@ the jar:
 ./test.sh
 ```
 
-## Project structure
-
-```
-settings.gradle            # Gradle settings (root project: CurrentTemperature)
-gradle/libs.versions.toml  # Version catalog for test/UI dependencies
-app/
-  build.gradle             # Application, Shadow, Spotless plugin configuration
-  src/main/java/dev/project516/CurrentTemperature/
-    Main.java               # Entry point
-    Location.java           # Network geolocation via ip-api.com
-    Temperature.java        # Current temperature fetch via Open-Meteo
-    TUI.java                # Lanterna terminal UI window
-```
-
-## Continuous integration
-
-- `.github/workflows/gradle.yml`: builds the project and submits the
-  dependency graph on every push and pull request to `master`.
-- `.github/workflows/release.yml`: builds the `app-all.jar` and uploads
-  it as an asset whenever a GitHub release is created.
-- `.github/workflows/javadoc.yml`: generates Javadoc and deploys it to
-  GitHub Pages.
-- `.github/dependabot.yml`: weekly checks for Gradle and GitHub Actions
-  dependency updates.
-
 ## Documentation
 
 The online Javadoc published from CI is available at
